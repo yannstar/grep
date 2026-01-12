@@ -1819,6 +1819,12 @@ finalize_input (int fd, struct stat const *st, bool ineof)
     suppressible_error (errno);
 }
 
+static int
+fts_compare (FTSENT const **a, FTSENT const **b)
+{
+  return strcmp ((*a)->fts_name, (*b)->fts_name);
+}
+
 static bool
 grepdesc (int desc, bool command_line)
 {
@@ -1870,7 +1876,7 @@ grepdesc (int desc, bool command_line)
 
       fts_arg[0] = (char *) filename;
       fts_arg[1] = nullptr;
-      fts = fts_open (fts_arg, opts, nullptr);
+      fts = fts_open (fts_arg, opts, fts_compare);
 
       if (!fts)
         xalloc_die ();
